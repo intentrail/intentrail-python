@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "intentrail"
+version = "0.1.0"
+description = "Python SDK for creating, validating, and verifying IntentRail manifests"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [
+    { name = "IntentRail Team" }
+]
+keywords = ["solana", "intent", "transaction", "crypto", "blockchain"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "pydantic>=2.0",
+    "pynacl>=1.5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+]
+
+[project.scripts]
+intentrail = "intentrail.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/intentrail/intentrail"
+Documentation = "https://intentrail.dev/docs"
+Repository = "https://github.com/intentrail/intentrail"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/intentrail"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
